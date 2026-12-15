@@ -56,10 +56,24 @@ nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 8px}
 .uhead{padding:30px 0 10px;border-bottom:6px solid var(--c)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tabs button{background:transparent;color:var(--ink);border-color:var(--line)}.tabs button[aria-selected=true]{background:var(--card);border-color:var(--c);color:var(--ink)}
-.lesson{border-left:4px solid var(--c);padding:4px 0 4px 18px;margin:22px 0}
-.lesson ul{margin:6px 0;padding-left:20px;max-width:75ch}.lesson li{margin:6px 0}
-.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:18px 0}
-.term{background:var(--card);border-radius:12px;padding:14px}.term b{display:block;color:var(--c)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.chips button{flex:none;min-height:38px;padding:0 14px;font-size:14px;font-weight:600;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:20px}
+.chips button.on{color:var(--ink);border-color:var(--c);background:var(--card)}.chips button.seen{color:var(--ink)}
+.lhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 6px}.lhead .n{font-size:14px;color:var(--c);font-weight:600}
+.lprog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:18px}.lprog i{display:block;height:100%;background:var(--c);opacity:.8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:16px 18px;border:1px solid var(--line);border-top:3px solid color-mix(in srgb,var(--c) 70%,transparent);line-height:1.5}
+.card .hd{display:flex;gap:10px;align-items:center;font-weight:800;font-size:17px;color:var(--c);margin-bottom:6px;line-height:1.25}
+.badge{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;border:2px solid var(--c);color:var(--c)}
+.card.wide{grid-column:1/-1}.cards{align-items:start}
+.ticks{list-style:none;margin:4px 0 0;padding:0}.ticks li{position:relative;padding:5px 0 5px 22px;border-top:1px solid var(--line)}.ticks li:first-child{border-top:0}.ticks li::before{content:'';position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--c);opacity:.8}
+mark{background:transparent;color:var(--c);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}.flow span{padding:6px 12px;border-radius:18px;border:1px solid var(--c);font-weight:600;font-size:14px}.flow i{color:var(--mut);font-style:normal}
+.lnav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:22px 0}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.term{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:130px;display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:left}
+.term b{color:var(--c);font-size:18px}.term .def{display:none;color:var(--ink);font-size:15px}.term .hint{font-size:13px;color:var(--mut)}
+.term.open .def{display:block}.term.open .hint{display:none}.term:focus-visible{outline:3px solid var(--blue)}
 .pager{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:26px 0 50px}
 </style>
 <style>
@@ -115,20 +129,45 @@ function home(){
   document.getElementById('goMock').onclick=()=>location.hash='mock';
 }
 
-function unit(id,tab){
-  stopTimer();
+const hl=t=>esc(t).replace(/\b([A-Z][A-Z\-\/]{3,}(?:\s+[A-Z][A-Z\-\/]+)*)\b/g,'<mark>$1</mark>');
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const rich=t=>{const seg=t.replace(/\.$/,'').split(/;\s+/);return seg.length>=3?`<ul class="ticks">${seg.map(x=>`<li>${hl(cap(x))}</li>`).join('')}</ul>`:hl(cap(t))};
+function cardHTML(p){
+  const parts=p.split(' → ');
+  if(parts.length>=3&&parts.every(x=>x.length<=45))return `<div class="card wide"><div class="flow">${parts.map(x=>`<span>${esc(x)}</span>`).join('<i>→</i>')}</div></div>`;
+  const m=p.match(/^(?:(\d+)\.\s*)?([^:—]{2,60}?)(?:\s+—\s+|:\s+)([\s\S]+)$/);
+  if(m){const body=m[3];let flow='';const fp=body.split(' → ');
+    if(fp.length>=3&&fp.every(x=>x.length<=45))flow=`<div class="flow">${fp.map(x=>`<span>${esc(x)}</span>`).join('<i>→</i>')}</div>`;
+    return `<div class="card"><div class="hd">${m[1]?`<span class="badge">${m[1]}</span>`:''}<span>${esc(m[2])}</span></div>${flow||rich(body)}</div>`}
+  return `<div class="card">${rich(p)}</div>`;
+}
+function unit(id,tab,li){
+  stopTimer();li=li||0;
   const i=UNITS.findIndex(u=>u.id===id);const u=UNITS[i];if(!u)return home();
-  const c=COLORS[i];
-  const body=tab==='terms'?`<div class="terms">${u.terms.map(t=>`<div class="term"><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('')}</div>`
-    :u.lessons.map(l=>`<div class="lesson"><h3>${esc(l.t)}</h3><ul>${l.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
+  const c=COLORS[i];const n=u.lessons.length;
+  const seen=(store[u.id]&&store[u.id].seen)||[];if(tab!=='terms'&&!seen.includes(li)){seen.push(li);store[u.id]={...(store[u.id]||{}),seen};save()}
+  let body;
+  if(tab==='terms'){
+    body=`<p class="mut small">Tap a card to see its meaning. Try to say the answer first.</p><div class="terms">${u.terms.map(t=>`<button class="term"><b>${esc(t[0])}</b><span class="def">${esc(t[1])}</span><span class="hint">Tap to reveal</span></button>`).join('')}</div>`;
+  }else{
+    const l=u.lessons[li];
+    body=`<div class="chips">${u.lessons.map((x,k)=>`<button data-l="${k}" class="${k===li?'on':''} ${seen.includes(k)?'seen':''}">${k+1}. ${esc(x.t)}</button>`).join('')}</div>
+    <div class="lhead"><span class="n">Lesson ${li+1} of ${n}</span><h2 style="margin:0">${esc(l.t)}</h2></div>
+    <div class="lprog"><i style="width:${(li+1)/n*100}%"></i></div>
+    <div class="cards">${l.p.map(cardHTML).join('')}</div>
+    <div class="lnav">${li?`<button class="ghost" data-l="${li-1}">← Previous lesson</button>`:'<span></span>'}${li<n-1?`<button data-l="${li+1}">Next: ${esc(u.lessons[li+1].t)} →</button>`:`<button data-t="terms">Key terms flashcards →</button>`}</div>`;
+  }
   const prev=UNITS[i-1],next=UNITS[i+1];
   app.innerHTML=`<div class="wrap" style="--c:${c}"><div class="uhead"><div class="small" style="color:${c};font-weight:600">${esc(u.phase)} · Exam domain: ${esc(u.domain)}</div><h1>${u.num}. ${esc(u.title)}</h1><p style="max-width:70ch">${esc(u.intro)}</p></div>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="${tab!=='terms'}" data-t="notes">Study notes</button><button role="tab" aria-selected="${tab==='terms'}" data-t="terms">Key terms</button><button id="startQ">Practice 30 questions</button></div>
   ${body}
   <div class="pager">${prev?`<button class="ghost" data-go="#unit-${prev.id}">← ${esc(prev.title)}</button>`:'<span></span>'}<button id="startQ2" style="background:${c};border-color:${c};color:#14181e">Start unit test</button>${next?`<button class="ghost" data-go="#unit-${next.id}">${esc(next.title)} →</button>`:`<button class="ghost" data-go="#mock">Mock exam →</button>`}</div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>unit(id,b.dataset.t));
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>unit(id,'notes',+b.dataset.l));
+  app.querySelectorAll('.term').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go.slice(1));
   document.getElementById('startQ').onclick=document.getElementById('startQ2').onclick=()=>quiz(u,c);
+  const on=app.querySelector('.chips .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
   scrollTo(0,0);
 }
 
