@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPMAI exam prep</title>
+<meta name="claude:search" content="A free study app for the PMI-CPMAI exam. Learners work through the CPMAI phases in order, read study notes and key terms, practise 30 questions per unit with explanations, and sit a timed 120-question mock exam with a domain score breakdown. It looks like a metro line map, with each phase as a station.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a5cff">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CPMAI Prep">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#5a6270,#9aa3b2);--line:light-dark(#e3e6eb,#262b35);--card:light-dark(#f6f7f9,#161a22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800}h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,34px)}h3{font-size:19px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+button.ghost{background:transparent;color:var(--ink)}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+a{color:var(--blue)}.mut{color:var(--mut)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;margin-right:auto}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:18px 0 0 var(--blue),36px 0 0 var(--amber);margin-right:40px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 8px}
+</style>
+<header><div class="wrap"><a class="logo" href="#home"><span class="dot"></span>CPMAI exam prep</a><nav><a href="#home">Units</a><a href="#mock">Mock exam</a></nav></div></header>
+<main id="app"><div class="wrap" style="padding:40px 18px"><h1>CPMAI exam prep</h1><p class="mut">Loading units…</p></div></main>
+<style>
+.hero{padding:36px 0 18px}.hero p{max-width:62ch;font-size:17px}
+.metro{position:relative;margin:26px 0 10px;padding:6px 0 6px 34px}
+.metro::before{content:"";position:absolute;left:13px;top:18px;bottom:18px;width:8px;border-radius:4px;background:linear-gradient(var(--red),var(--blue) 40%,var(--amber) 70%,var(--green))}
+.stn{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 16px;margin:10px 0;border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);border:2px solid transparent}
+.stn:hover{border-color:var(--c)}
+.stn::before{content:"";position:absolute;left:-30px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--bg);border:6px solid var(--c)}
+.stn .ph{font-size:13px;font-weight:600;color:var(--c)}.stn h3{margin:2px 0}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;width:140px}.bar i{display:block;height:100%;background:var(--c)}
+.stat{font-size:13px;text-align:right}
+@media(max-width:600px){.stn{grid-template-columns:1fr}.stat{text-align:left}.bar{width:100%}}
+.mockcta{margin:28px 0 50px;padding:26px;border-radius:16px;background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.mockcta button{background:#fff;color:var(--blue);border-color:#fff}
+@media(max-width:600px){.mockcta{grid-template-columns:1fr}}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:10px}.facts b{font-size:26px;display:block;line-height:1}
+.note{font-size:13px;margin:30px 0;padding-top:16px;border-top:1px solid var(--line)}
+</style>
+<style>
+.uhead{padding:30px 0 10px;border-bottom:6px solid var(--c)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button{background:transparent;color:var(--ink);border-color:var(--line)}.tabs button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.lesson{border-left:4px solid var(--c);padding:4px 0 4px 18px;margin:22px 0}
+.lesson ul{margin:6px 0;padding-left:20px;max-width:75ch}.lesson li{margin:6px 0}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:18px 0}
+.term{background:var(--card);border-radius:12px;padding:14px}.term b{display:block;color:var(--c)}
+.pager{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:26px 0 50px}
+</style>
+<style>
+.qbox{max-width:820px;margin:20px auto 60px}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mut);margin-bottom:10px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--c,var(--blue))}
+.qtext{font-size:19px;font-weight:600;margin:0 0 14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:20px;background:var(--amber);color:#111;margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:400;padding:12px 14px;margin:8px 0;min-height:52px;line-height:1.4}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-size:13px;font-weight:700}
+.opt:disabled{opacity:1;cursor:default}.opt.sel{border-color:var(--blue)}.opt.sel .k{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.ok{border-color:var(--green);background:light-dark(#e6f6ee,#0f2a1e)}.opt.bad{border-color:var(--red);background:light-dark(#fdeceb,#2e1413)}
+.fb{margin:14px 0;padding:14px 16px;border-radius:12px;background:var(--card);border-left:5px solid var(--green)}.fb.no{border-left-color:var(--red)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.score{font-size:clamp(48px,10vw,84px);font-weight:800;line-height:1;margin:10px 0}
+.rev{border-top:1px solid var(--line);padding:16px 0}.rev .ans{font-size:15px;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin:14px 0}
+.grid button{min-height:40px;padding:0;background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:13px}
+.grid button.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}.grid button.flag{border-color:var(--amber);box-shadow:inset 0 -5px 0 var(--amber)}.grid button.cur{outline:3px solid var(--blue)}
+.timer{font-weight:800;font-size:20px;color:var(--ink)}.timer.low{color:var(--red)}
+.dom{display:grid;grid-template-columns:minmax(0,1fr) 140px 60px;gap:10px;align-items:center;margin:8px 0}
+.dom .bar{width:100%}
+dialog{border:none;border-radius:16px;padding:24px;max-width:440px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0008}
+</style>
+<script src="data/u0.js" defer></script><script src="data/u1.js" defer></script><script src="data/u2.js" defer></script><script src="data/u3.js" defer></script><script src="data/u4.js" defer></script><script src="data/u5.js" defer></script><script src="data/u6.js" defer></script><script src="data/u7.js" defer></script><script src="data/mock1.js" defer></script><script src="data/mock2.js" defer></script>
+<dialog id="dlg"><h3 id="dlgT"></h3><p id="dlgB"></p><div class="acts"><button id="dlgOk">Submit</button><button class="ghost" id="dlgNo">Keep going</button></div></dialog>
+<script>var UNITS=[],MOCK=[];</script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const COLORS=['#e6261f','#0a5cff','#0a5cff','#ffb400','#00a05a','#00a05a','#e6261f','#7a5cff'];
+const DOMAINS={1:'Support Responsible and Trustworthy AI Efforts',2:'Identify Business Needs and Solutions',3:'Identify Data Needs',4:'Manage AI Model Development and Evaluation',5:'Operationalize AI Solution'};
+const PASS=70, MOCK_MIN=160;
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='abcdefgh';
+let store={};try{store=JSON.parse(localStorage.getItem('cpmai')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('cpmai',JSON.stringify(store))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const prep=q=>{const order=shuffle(q.o.map((_,i)=>i));return {...q,opts:order.map(i=>q.o[i]),ans:q.a.map(a=>order.indexOf(a)).sort(),multi:!!q.m}};
+const same=(a,b)=>a.length===b.length&&a.slice().sort().every((v,i)=>v===b.slice().sort()[i]);
+let timerId=null;
+const stopTimer=()=>{if(timerId){clearInterval(timerId);timerId=null}};
+
+function home(){
+  stopTimer();
+  const st=UNITS.map((u,i)=>{const b=store[u.id]?.best;const pct=b!=null?Math.round(b/u.qs.length*100):0;
+    return `<a class="stn" style="--c:${COLORS[i]}" href="#unit-${u.id}"><div><div class="ph">${esc(u.phase)}</div><h3>${u.num}. ${esc(u.title)}</h3><div class="small mut">${u.lessons.length} lessons · ${u.qs.length} questions</div></div><div class="stat"><div class="bar"><i style="width:${pct}%"></i></div>${b!=null?`Best ${b}/${u.qs.length}`:'Not started'}</div></a>`}).join('');
+  const m=store.mock;
+  app.innerHTML=`<div class="wrap"><section class="hero"><h1>Study the CPMAI phases in order, then sit a full mock exam</h1><p>Each unit has short study notes, key terms and 30 practice questions with explanations. The last stop is a timed 120-question mock exam in the format of the real exam.</p></section>
+  <div class="metro">${st}</div>
+  <section class="mockcta"><div><h2 style="color:#fff">Full mock exam</h2><div class="facts"><span><b>120</b>questions</span><span><b>100</b>scored</span><span><b>20</b>unscored pretest</span><span><b>160</b>minutes</span></div>${m?`<p style="margin:12px 0 0">Last attempt: ${m.score}% · ${m.pass?'Pass':'Below target'}</p>`:''}</div><button id="goMock">Start mock exam</button></section>
+  <p class="note mut">Unofficial study aid. The notes and questions are original practice material written for the CPMAI exam topics. They are not PMI exam questions. Your progress is saved only in this browser.</p></div>`;
+  document.getElementById('goMock').onclick=()=>location.hash='mock';
+}
+
+function unit(id,tab){
+  stopTimer();
+  const i=UNITS.findIndex(u=>u.id===id);const u=UNITS[i];if(!u)return home();
+  const c=COLORS[i];
+  const body=tab==='terms'?`<div class="terms">${u.terms.map(t=>`<div class="term"><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('')}</div>`
+    :u.lessons.map(l=>`<div class="lesson"><h3>${esc(l.t)}</h3><ul>${l.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
+  const prev=UNITS[i-1],next=UNITS[i+1];
+  app.innerHTML=`<div class="wrap" style="--c:${c}"><div class="uhead"><div class="small" style="color:${c};font-weight:600">${esc(u.phase)} · Exam domain: ${esc(u.domain)}</div><h1>${u.num}. ${esc(u.title)}</h1><p style="max-width:70ch">${esc(u.intro)}</p></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="${tab!=='terms'}" data-t="notes">Study notes</button><button role="tab" aria-selected="${tab==='terms'}" data-t="terms">Key terms</button><button id="startQ">Practice 30 questions</button></div>
+  ${body}
+  <div class="pager">${prev?`<button class="ghost" data-go="#unit-${prev.id}">← ${esc(prev.title)}</button>`:'<span></span>'}<button id="startQ2" style="background:${c};border-color:${c}">Start unit test</button>${next?`<button class="ghost" data-go="#unit-${next.id}">${esc(next.title)} →</button>`:`<button class="ghost" data-go="#mock">Mock exam →</button>`}</div></div>`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>unit(id,b.dataset.t));
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go.slice(1));
+  document.getElementById('startQ').onclick=document.getElementById('startQ2').onclick=()=>quiz(u,c);
+  scrollTo(0,0);
+}
+
+function optsHTML(q,sel,reveal){
+  return q.opts.map((o,k)=>{let cls='opt';if(sel.includes(k))cls+=' sel';if(reveal){if(q.ans.includes(k))cls+=' ok';else if(sel.includes(k))cls+=' bad'}
+    return `<button class="${cls}" data-k="${k}" ${reveal?'disabled':''}><span class="k">${L[k].toUpperCase()}</span><span>${esc(o)}</span></button>`}).join('');
+}
+
+function quiz(u,c){
+  const qs=shuffle(u.qs).map(prep);let n=0,right=0;const res=[];let sel=[],done=false;
+  const draw=()=>{const q=qs[n];
+    app.innerHTML=`<div class="wrap" style="--c:${c}"><div class="qbox"><div class="qtop"><span>${esc(u.title)}</span><span>Question ${n+1} of ${qs.length} · ${right} correct</span></div><div class="prog"><i style="width:${n/qs.length*100}%"></i></div>
+    ${q.multi?`<span class="tag">Choose ${q.ans.length}</span>`:''}<p class="qtext">${esc(q.q)}</p><div id="opts">${optsHTML(q,sel,done)}</div>
+    ${done?`<div class="fb ${same(sel,q.ans)?'':'no'}"><b>${same(sel,q.ans)?'Correct.':'Not quite.'}</b> ${esc(q.e)}</div>`:''}
+    <div class="acts">${done?`<button id="nx">${n+1<qs.length?'Next question':'See results'}</button>`:`<button id="ck" ${sel.length?'':'disabled'}>Check answer</button>`}<button class="ghost" id="quit">Back to unit</button></div></div></div>`;
+    app.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(q.multi){sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k]}else sel=[k];draw()});
+    const ck=document.getElementById('ck');if(ck)ck.onclick=()=>{done=true;const ok=same(sel,q.ans);if(ok)right++;res.push({q,sel,ok});draw()};
+    const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{n++;sel=[];done=false;n<qs.length?draw():finish()};
+    document.getElementById('quit').onclick=()=>unit(u.id);
+  };
+  const finish=()=>{const s=store[u.id]||{};s.best=Math.max(s.best||0,right);s.last=right;store[u.id]=s;save();
+    const pct=Math.round(right/qs.length*100);const wrong=res.filter(r=>!r.ok);
+    app.innerHTML=`<div class="wrap" style="--c:${c}"><div class="qbox"><div class="small mut">${esc(u.title)} · unit test result</div><div class="score" style="color:${pct>=PASS?'var(--green)':'var(--red)'}">${right}/${qs.length}</div><p>${pct}% · ${pct>=PASS?'Good. You are at or above the 70% practice target.':'Below the 70% practice target. Review the notes and the explanations below, then try again.'}</p>
+    <div class="acts"><button id="again">Retake (new order)</button><button class="ghost" id="back">Back to notes</button></div>
+    <h3 style="margin-top:30px">${wrong.length?`Review your ${wrong.length} wrong answer${wrong.length>1?'s':''}`:'All correct'}</h3>${revHTML(wrong)}</div></div>`;
+    document.getElementById('again').onclick=()=>quiz(u,c);document.getElementById('back').onclick=()=>unit(u.id);scrollTo(0,0)};
+  draw();scrollTo(0,0);
+}
+
+function revHTML(list){return list.map(r=>`<div class="rev">${r.pre?'<span class="tag">Pretest · unscored</span> ':''}<b>${esc(r.q.q)}</b>
+  <div class="ans" style="color:var(--red)">Your answer: ${r.sel.length?r.sel.map(k=>esc(r.q.opts[k])).join('; '):'No answer'}</div>
+  <div class="ans" style="color:var(--green)">Correct: ${r.q.ans.map(k=>esc(r.q.opts[k])).join('; ')}</div><div class="ans mut">${esc(r.q.e)}</div></div>`).join('')}
+
+function mockIntro(){
+  stopTimer();
+  app.innerHTML=`<div class="wrap"><div class="qbox"><h1>Mock exam</h1><p>Set up like the real PMI-CPMAI exam: <b>120 questions</b>, mostly scenario-based multiple choice with some multiple-response items. <b>100 are scored</b>, and <b>20 are unscored pretest items</b> placed at random. You don't know which ones they are until the end. You have <b>160 minutes</b>, about 80 seconds per question, with no breaks.</p>
+  <h3>Questions per domain</h3>${Object.entries(DOMAINS).map(([d,n])=>{const k=MOCK.filter(q=>q.d==d).length;return `<div class="dom"><span>${esc(n)}</span><div class="bar"><i style="width:${k/31*100}%;background:var(--blue)"></i></div><span>${k}</span></div>`}).join('')}
+  <p class="small mut">Your answers stay hidden until you submit. You can flag questions and jump around using the question grid. PMI does not publish a passing score, so this app uses 70% of the scored items as a practice target.</p>
+  <div class="acts"><button id="go">Start the 160-minute exam</button><button class="ghost" id="bk">Back to units</button></div></div></div>`;
+  document.getElementById('go').onclick=runMock;document.getElementById('bk').onclick=()=>location.hash='home';
+}
+
+function runMock(){
+  const qs=shuffle(MOCK).map(prep);const preIdx=new Set(shuffle(qs.map((_,i)=>i)).slice(0,20));
+  const ans=qs.map(()=>[]),flag=qs.map(()=>false);let n=0;const end=Date.now()+MOCK_MIN*60000;
+  const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return `${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+  const tick=()=>{const t=document.getElementById('tm');const left=end-Date.now();if(t){t.textContent=fmt(left);t.classList.toggle('low',left<600000)}if(left<=0)submit(true)};
+  const draw=()=>{const q=qs[n];const answered=ans.filter(a=>a.length).length;
+    app.innerHTML=`<div class="wrap"><div class="qbox"><div class="qtop"><span class="timer" id="tm"></span><span>Question ${n+1} of 120 · ${answered} answered</span></div><div class="prog"><i style="width:${answered/120*100}%"></i></div>
+    ${q.multi?`<span class="tag">Choose ${q.ans.length}</span>`:''}<p class="qtext">${esc(q.q)}</p><div id="opts">${optsHTML(q,ans[n],false)}</div>
+    <div class="acts"><button class="ghost" id="pv" ${n?'':'disabled'}>← Previous</button><button id="nx">${n<119?'Next →':'Review and submit'}</button><button class="ghost" id="fl">${flag[n]?'Unflag':'Flag for review'}</button></div>
+    <details style="margin-top:22px"><summary>Question grid (flagged questions are underlined in amber)</summary><div class="grid">${qs.map((_,i)=>`<button data-j="${i}" class="${ans[i].length?'done':''} ${flag[i]?'flag':''} ${i===n?'cur':''}">${i+1}</button>`).join('')}</div></details>
+    <div class="acts"><button class="ghost" id="sub">Submit exam</button></div></div></div>`;
+    tick();
+    app.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;ans[n]=q.multi?(ans[n].includes(k)?ans[n].filter(x=>x!==k):[...ans[n],k]):[k];draw()});
+    document.getElementById('pv').onclick=()=>{n--;draw()};
+    document.getElementById('nx').onclick=()=>{if(n<119){n++;draw()}else confirmSub()};
+    document.getElementById('fl').onclick=()=>{flag[n]=!flag[n];draw()};
+    document.getElementById('sub').onclick=confirmSub;
+    app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{n=+b.dataset.j;draw()});
+  };
+  const dlg=document.getElementById('dlg');
+  const confirmSub=()=>{const un=ans.filter(a=>!a.length).length,fl=flag.filter(Boolean).length;
+    document.getElementById('dlgT').textContent='Submit the exam?';
+    document.getElementById('dlgB').textContent=`${un} unanswered and ${fl} flagged. You can't change answers after you submit.`;
+    document.getElementById('dlgOk').onclick=()=>{dlg.close();submit(false)};document.getElementById('dlgNo').onclick=()=>dlg.close();
+    try{dlg.showModal()}catch(e){submit(false)}};
+  const submit=(timeUp)=>{stopTimer();try{dlg.open&&dlg.close()}catch(e){}
+    const res=qs.map((q,i)=>({q,sel:ans[i],ok:same(ans[i],q.ans),pre:preIdx.has(i)}));const sc=res.filter(r=>!r.pre);
+    const right=sc.filter(r=>r.ok).length,pct=Math.round(right/sc.length*100),pass=pct>=PASS;
+    const used=fmt(MOCK_MIN*60000-(end-Date.now()));
+    store.mock={score:pct,pass,when:new Date().toLocaleDateString()};save();
+    const doms=Object.entries(DOMAINS).map(([d,nm])=>{const r=sc.filter(x=>x.q.d==d);const k=r.filter(x=>x.ok).length;const p=r.length?Math.round(k/r.length*100):0;
+      return `<div class="dom"><span>${esc(nm)}</span><div class="bar"><i style="width:${p}%;background:${p>=PASS?'var(--green)':'var(--red)'}"></i></div><span>${k}/${r.length}</span></div>`}).join('');
+    const wrong=res.filter(r=>!r.ok);
+    app.innerHTML=`<div class="wrap"><div class="qbox"><div class="small mut">Mock exam result${timeUp?' · time ran out':''} · time used ${used}</div><div class="score" style="color:${pass?'var(--green)':'var(--red)'}">${pass?'Pass':'Below target'}</div>
+    <p><b>${right} of ${sc.length}</b> scored questions correct (${pct}%). Practice target: ${PASS}%. The 20 pretest questions were not counted. They are marked in the review below.</p>
+    <h3 style="margin-top:24px">Score by exam domain</h3>${doms}<p class="small mut">Red domains are the ones to revise. Go back to the matching units.</p>
+    <div class="acts"><button id="again">New attempt</button><button class="ghost" id="hm">Back to units</button></div>
+    <h3 style="margin-top:30px">Review: ${wrong.length} wrong or unanswered</h3>${revHTML(wrong)}</div></div>`;
+    document.getElementById('again').onclick=mockIntro;document.getElementById('hm').onclick=()=>location.hash='home';scrollTo(0,0)};
+  stopTimer();timerId=setInterval(tick,1000);draw();scrollTo(0,0);
+}
+
+function route(){const h=location.hash.slice(1);
+  if(h.startsWith('unit-'))unit(h.slice(5));else if(h==='mock')mockIntro();else home()}
+window.addEventListener('hashchange',route);
+UNITS.sort((a,b)=>a.num-b.num);route();
+});
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>
